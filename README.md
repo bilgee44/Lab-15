@@ -30,3 +30,4 @@ src/
 
 Дэлгэрэнгүйг `Lab15-Git-Workflow-and-CICD.md` файлд харна уу.
 // direct edit
+// direct edit

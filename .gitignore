@@ -23,3 +23,5 @@
 hs_err_pid*
 replay_pid*
 Lab15-Git-Workflow-and-CICD.md
+__MACOSX/
+*.DS_Store

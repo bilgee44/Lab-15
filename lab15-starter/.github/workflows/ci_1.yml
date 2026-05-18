@@ -1,0 +1,45 @@
+name: CI
+
+# Trigger on push to main AND on every Pull Request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    name: Build & Test (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+
+    # ── Даалгавар 3: Matrix build — Java 17 + 21 ──────────────────────────
+    strategy:
+      fail-fast: false          # continue other matrix jobs even if one fails
+      matrix:
+        java: [17, 21]
+
+    steps:
+      # 1. Checkout source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install the JDK for this matrix leg
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: 'temurin'
+          cache: maven           # cache ~/.m2 for faster builds
+
+      # 3. Build, run tests, enforce JaCoCo ≥ 70% gate
+      - name: Run tests & coverage gate
+        run: mvn -B verify
+
+      # 4. Upload JaCoCo HTML report as a build artifact
+      #    (always upload even when tests/gate fail so you can inspect)
+      - name: Upload JaCoCo report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-java${{ matrix.java }}
+          path: target/site/jacoco/
+          retention-days: 14

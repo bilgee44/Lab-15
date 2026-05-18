@@ -8,7 +8,9 @@ public class StringUtils {
     /**
      * Reverses the characters of a given string.
      *
-     * <p>Examples:
+     * <p>
+     * Examples:
+     * 
      * <pre>
      *   reverse("")        → ""
      *   reverse("a")       → "a"
@@ -31,7 +33,8 @@ public class StringUtils {
      * Checks whether a string is a palindrome (case-insensitive, ignores spaces).
      */
     public boolean isPalindrome(String s) {
-        if (s == null) return false;
+        if (s == null)
+            return false;
         String cleaned = s.replaceAll("\\s+", "").toLowerCase();
         String reversed = reverse(cleaned);
         return cleaned.equals(reversed);
@@ -48,10 +51,12 @@ public class StringUtils {
      * Counts the number of vowels in the string (case-insensitive).
      */
     public int countVowels(String s) {
-        if (s == null) return 0;
+        if (s == null)
+            return 0;
         int count = 0;
         for (char c : s.toLowerCase().toCharArray()) {
-            if ("aeiou".indexOf(c) >= 0) count++;
+            if ("aeiou".indexOf(c) >= 0)
+                count++;
         }
         return count;
     }

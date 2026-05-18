@@ -1,31 +1,53 @@
-# lab15-starter
+# Lab 15 — Git Workflow + GitHub Actions CI/CD
 
-F.CSM311 — Lab15-ийн starter код. Maven + JUnit5 жижиг проект.
+[![CI](https://github.com/<YOUR-USERNAME>/lab15-<STUDENT-ID>/actions/workflows/ci.yml/badge.svg)](https://github.com/<YOUR-USERNAME>/lab15-<STUDENT-ID>/actions/workflows/ci.yml)
 
-## Build & test
+**Хичээл:** F.CSM311 Программ хангамжийн бүтээлт  
+**Багш:** Агвааны ОТГОНБАЯР
+
+---
+
+## Төслийн бүтэц
+
+```
+lab15-starter/
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml          # GitHub Actions CI pipeline (matrix: Java 17 + 21)
+│   └── dependabot.yml      # Automatic dependency updates (Bonus)
+├── pom.xml                 # Maven build + JaCoCo ≥ 70% gate
+├── README.md
+└── src/
+    ├── main/java/lab/
+    │   ├── Calculator.java      # add, subtract, multiply, divide, abs, max
+    │   └── StringUtils.java     # reverse, isPalindrome, isNullOrEmpty, countVowels
+    └── test/java/lab/
+        ├── CalculatorTest.java  # 8 unit tests
+        └── StringUtilsTest.java # 15 unit tests (reverse + helpers)
+```
+
+## Локал build
 
 ```bash
+# Бүх тест болон JaCoCo gate ажиллуулах
 mvn -B clean verify
+
+# Coverage report харах
+open target/site/jacoco/index.html
 ```
 
-## Бүтэц
+## CI/CD
 
-```
-src/
-├── main/java/lab/
-│   ├── Calculator.java      — нэмэх, хасах, үржих, хуваах
-│   └── StringUtils.java     — capitalize, isBlank (reverse-г Даалгавар 2-т нэмнэ)
-└── test/java/lab/
-    └── CalculatorTest.java
-```
+| Trigger | Ажиллах job |
+|---------|------------|
+| `push` → `main` | build-test (17), build-test (21) |
+| Pull Request | build-test (17), build-test (21) |
 
-## Lab15 даалгаврын товч жагсаалт
+JaCoCo coverage report нь Actions tab → job → Artifacts хэсгээс ZIP татаж харах боломжтой.
 
-1. CI workflow бичих (`.github/workflows/ci.yml`)
-2. `StringUtils.reverse()` нэмэх + тест + PR
-3. Matrix build (Java 17 + 21)
-4. Branch protection rule (main)
-5. JaCoCo coverage gate (≥ 70%)
-6. Peer review (хосоор)
+## Branch Protection (Даалгавар 4)
 
-Дэлгэрэнгүйг `Lab15-Git-Workflow-and-CICD.md` файлд харна уу.
+`main` branch-д шууд push хийхийг хориглосон. Merge хийхийн тулд:
+1. PR нээх
+2. CI (Java 17 + 21) ногоон болох
+3. Хамгийн багадаа 1 review approval авах
